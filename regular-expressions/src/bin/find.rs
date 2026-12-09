@@ -1,5 +1,14 @@
 use regex::Regex;
 
+fn print_result(regexes: Vec<Regex>, text: &str) {
+    println!("\r\n{}", text);
+    for regex in regexes {
+        for data in regex.find_iter(text) {
+            println!("{:?} {:?}", regex, data);
+        }
+    }
+}
+
 fn main() {
     let re = Regex::new(r"ue").unwrap();
     let text = "my movie 🔥 queue";
@@ -22,8 +31,7 @@ fn main() {
     // let re2 = Regex::new("\\d+").unwrap();
 
     let text2 = "My zip code is 90210. I am very rych.";
-
-    let regexV = vec![
+    let regex_V = vec![
         Regex::new("\\d+").unwrap(),
         Regex::new("\\D+").unwrap(),
         Regex::new("\\W").unwrap(),
@@ -32,22 +40,19 @@ fn main() {
         Regex::new("\\d{1,3}").unwrap(),
         Regex::new("\\d{3,}").unwrap(),
     ];
-
-    for regex in regexV {
-        for data in regex.find_iter(text2) {
-            println!("{:?} {:?}", regex, data);
-        }
-    }
+    print_result(regex_V, text2);
 
     let text3 = "Hey, this is Bob. Your program sucks. I can be reached at 555-123-4567 and I`d appreciate a call tomorrow";
-    let regexV2 = vec![
+    let regex_V2 = vec![
         Regex::new("\\d{3}-\\d{3}-\\d{4}").unwrap(),
         Regex::new("[\\d-]+").unwrap(),
     ];
+    print_result(regex_V2, text3);
 
-    for regex in regexV2 {
-        for data in regex.find_iter(text3) {
-            println!("{:?} {:?}", regex, data);
-        }
-    }
+    let text4 = "Hey, this is Bob. Your program sucks. I can be reached at 555 123   4567 and I`d appreciate a call tomorrow";
+    let regex_V3 = vec![
+        Regex::new("\\d{3}\\s+\\d{3}\\s+\\d{4}").unwrap(),
+        Regex::new("(\\d+\\s+)+").unwrap(),
+    ];
+    print_result(regex_V3, text4);
 }

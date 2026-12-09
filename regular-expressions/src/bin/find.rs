@@ -26,13 +26,19 @@ fn regex_variants() {
         println!("{} {} {}", data.start(), data.end(), data.as_str());
     }
 
+    // or
+
+    let captures = re.captures(text).unwrap();
+    println!("{}", &captures[0]);
+    println!("{}", &captures[0]);
+
     // let re2 = Regex::new(r"\d+").unwrap();
     // or
     // let re2 = Regex::new("\\d+").unwrap();
 }
 
 fn main() {
-    // regex_variants();
+    regex_variants();
 
     let text2 = "My zip code is 90210. I am very rych.";
     let regex_v = vec![
@@ -59,4 +65,11 @@ fn main() {
         Regex::new("(\\d+(\\s+|-))+").unwrap(),
     ];
     print_result(regex_v3, text4);
+
+    let text5 = "123 Elm Street, Palm Springs, CA";
+    let regex_v5 = vec![
+        Regex::new(r"(\d+)(.+)(\w{2})").unwrap(),
+        Regex::new(r"(?<number>\d+)(.+)(\w{2})").unwrap(),
+    ];
+    print_result(regex_v5, text5);
 }

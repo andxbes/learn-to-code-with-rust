@@ -53,10 +53,10 @@ fn main() {
     ];
     print_result(regex_v2, text3);
 
-    let text4 = "Hey, this is Bob. Your program sucks. I can be reached at 555 123   4567 and I`d appreciate a call tomorrow";
+    let text4 = "Hey, this is Bob. Your program sucks. I can be reached at 555 123  4567 or 555-123-4567 and I`d appreciate a call tomorrow ";
     let regex_v3 = vec![
         Regex::new("\\d{3}\\s+\\d{3}\\s+\\d{4}").unwrap(),
-        Regex::new("(\\d+\\s+)+").unwrap(),
+        Regex::new("(\\d+(\\s+|-))+").unwrap(),
     ];
     print_result(regex_v3, text4);
 }

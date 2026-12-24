@@ -1,10 +1,13 @@
-use std::{cell::Cell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
 
 #[derive(Debug)]
 struct Photo {
     title: String,
     likes: Cell<usize>,
-    tags: Vec<String>,
+    tags: RefCell<Vec<String>>,
 }
 
 impl Photo {
@@ -12,7 +15,7 @@ impl Photo {
         Self {
             title: title.to_string(),
             likes: Cell::new(0),
-            tags: vec![],
+            tags: RefCell::new(vec![]),
         }
     }
 
@@ -20,11 +23,12 @@ impl Photo {
         self.likes.set(self.likes.get() + 1);
     }
 
-    fn add_tag(&mut self, tag: &str) {
-        self.tags.push(tag.to_string());
+    fn add_tag(&self, tag: &str) {
+        self.tags.borrow_mut().push(tag.to_string());
     }
 }
 
+#[derive(Debug)]
 struct Album {
     name: String,
     photos: Vec<Rc<Photo>>,
@@ -71,6 +75,13 @@ fn main() {
     sunset_photo.like();
     mountain_photo.like();
 
-    println!("Vacation album likes {}", vocation_album.total_likes());
-    println!("Favorite album likes {}", favorites_album.total_likes());
+    // println!("Vacation album likes {}", vocation_album.total_likes());
+    // println!("Favorite album likes {}", favorites_album.total_likes());
+
+    sunset_photo.add_tag("beach");
+    mountain_photo.add_tag("hiking");
+
+    println!("{sunset_photo:#?}");
+    println!("{mountain_photo:#?}");
+    println!("{favorites_album:#?}");
 }
